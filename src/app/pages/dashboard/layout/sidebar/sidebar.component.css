@@ -1,0 +1,42 @@
+:host {
+    --primary: #2563eb; 
+    --primary-hover: #1d4ed8;
+    --bg-body: #f8fafc; 
+    --bg-surface: #ffffff;
+    --border-color: #e2e8f0; 
+    --sidebar-width: 250px;
+    --header-height: 60px;
+}
+.sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 45; }
+/* Parent controls open state via :host binding or class on parent, but basic style here */
+.sidebar { 
+  width: var(--sidebar-width); 
+  height: 100vh; 
+  position: fixed; left: 0; top: 0; 
+  background: var(--bg-surface); 
+  border-right: 1px solid var(--border-color); 
+  z-index: 50; 
+  display: flex; flex-direction: column;
+}
+.sidebar-header { height: var(--header-height); display: flex; align-items: center; padding: 0 1.5rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 1.5rem 1rem; }
+.nav-label { padding: 0 1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 0.7rem; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.05em; }
+.nav-item { padding: 0.75rem 1rem; margin-bottom: 2px; color: #64748b; font-size: 0.9rem; font-weight: 500; cursor: pointer; text-decoration: none; display: flex; align-items: center; border-radius: 6px; transition: all 0.2s; }
+.nav-item:hover { color: #0f172a; background: var(--bg-body); }
+.nav-item.active { color: var(--primary); background: #eff6ff; font-weight: 600; }
+.pos-launcher { background: var(--primary); color: white; padding: 0.85rem 1rem; border-radius: 8px; margin: 0 0 1rem 0; text-align: center; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+.pos-launcher:hover { background: var(--primary-hover); }
+.sidebar-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); }
+.user-info { display: flex; flex-direction: column; }
+.user-info .name { font-size: 0.9rem; font-weight: 600; color: #0f172a; }
+.user-info .role { font-size: 0.75rem; color: #64748b; }
+.btn-logout-icon { background: none; border: 1px solid var(--border-color); color: #ef4444; cursor: pointer; padding: 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.btn-logout-icon:hover { background: #fee2e2; border-color: #fca5a5; }
+
+/* Mobile logic - logic handled by parent class binding usually, but CSS needs to handle visibility */
+@media (max-width: 768px) {
+    .sidebar { width: 260px; box-shadow: none; transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    :host-context(.sidebar-open) .sidebar { transform: translateX(0); box-shadow: 10px 0 20px rgba(0,0,0,0.1); }
+    :host-context(.sidebar-open) .sidebar-overlay { display: block; }
+}
